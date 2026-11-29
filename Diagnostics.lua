@@ -104,6 +104,13 @@ local function GetDiagnosticLines(separator)
     if focusRouting.enabled then
         local focusPanel = focusRouting.GetPanel()
         securePanelText = (focusPanel and PANELS[focusPanel].label or "native crossbar missing") .. " (from native crossbar focus)"
+        if not focusRouting.stanceBarFound then
+            securePanelText = securePanelText .. "; stance bar not readable"
+        elseif focusRouting.stancePanel then
+            securePanelText = securePanelText .. "; stance bar counts as " .. PANELS[focusRouting.stancePanel].label
+        else
+            securePanelText = securePanelText .. "; no stance bar override"
+        end
     end
 
     local lines = {

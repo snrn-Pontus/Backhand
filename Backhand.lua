@@ -479,6 +479,8 @@ addon:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
         local cvarName = tostring(arg1 or "")
         if MODIFIER_EMULATION_CVARS[cvarName] then
             TryHookNativeTriggerDriver()
+        elseif cvarName == "GamepadStanceBarOverride" then
+            focusRouting.UpdateStancePanel()
         elseif NATIVE_STYLE_CVARS[cvarName] then
             ApplyAppearance()
         end
@@ -525,6 +527,7 @@ addon:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
     end
 
     if event == "GAMEPAD_STANCE_BAR_OVERRIDE_CHANGED" or event == "GAMEPAD_POSSESS_BAR_OVERRIDE_CHANGED" then
+        focusRouting.UpdateStancePanel()
         RefreshButtons()
         CheckStanceOverlap()
         return
