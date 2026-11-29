@@ -335,7 +335,11 @@ local function CheckStanceOverlap()
     end
     local constants = Constants and Constants.GamepadActionBarConstants or {}
     local last = first + (constants.NUM_SLOTS_PER_GAMEPAD_ACTION_BAR or 8) - 1
+    local reserved = ns.stances.GetReservedSlots()
     for _, slot in ipairs(ns.nativeStorageSlots) do
+        reserved[#reserved + 1] = slot
+    end
+    for _, slot in ipairs(reserved) do
         if slot >= first and slot <= last then
             stanceOverlapWarned[first] = true
             Print(string.format(
@@ -399,6 +403,7 @@ addon:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
         CacheGamepadButtonIndices()
         BindPaddlesToPanel(GetVisualPanelFromGamepadState())
         SetupSecurePanelDriver()
+        ns.stances.Apply()
         RegisterEditModeIntegration()
         RegisterNativeModifierCallback()
         UpdateEditOverlays()
@@ -445,6 +450,9 @@ addon:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
             -- read them again now that they are readable.
             UpdateAllButtonVisuals()
         end
+        if ns.stances.pendingApply then
+            ns.stances.Apply()
+        end
         if ns.pendingAppearanceRefresh then
             ApplyAppearance()
         end
@@ -479,6 +487,9 @@ addon:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
         local cvarName = tostring(arg1 or "")
         if MODIFIER_EMULATION_CVARS[cvarName] then
             TryHookNativeTriggerDriver()
+        elseif cvarName == "GamepadStanceBarOverride" then
+            focusRouting.UpdateStancePanel()
+            ns.stances.Apply()
         elseif NATIVE_STYLE_CVARS[cvarName] then
             ApplyAppearance()
         end
@@ -525,6 +536,8 @@ addon:SetScript("OnEvent", function(_, event, arg1, arg2, arg3)
     end
 
     if event == "GAMEPAD_STANCE_BAR_OVERRIDE_CHANGED" or event == "GAMEPAD_POSSESS_BAR_OVERRIDE_CHANGED" then
+        focusRouting.UpdateStancePanel()
+        ns.stances.Apply()
         RefreshButtons()
         CheckStanceOverlap()
         return

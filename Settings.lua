@@ -250,6 +250,18 @@ local function RegisterSettings()
         end
     )
 
+    AddCheckbox(
+        "perStancePaddles",
+        "Separate paddles for each form or stance",
+        "The layer whose bar the native stance bar replaces (Stance Bar Override) gets its own four paddle slots in each form or stance that has a stance bar, such as Cat Form or Bear Form. Forms without a stance bar, such as Travel Form, keep the normal slots, and the other layers never change. Enter the form and drag actions onto the slots to fill them. Needs Stance Bar Override set to a bar; applies after combat.",
+        function()
+            ns.stances.Apply()
+            if InCombatLockdown() then
+                Print("Separate paddles for each form or stance applies after combat.")
+            end
+        end
+    )
+
     AddSection("Paddle HUD")
 
     AddSlider(

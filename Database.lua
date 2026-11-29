@@ -102,6 +102,9 @@ local function EnsureDatabase()
     if BackhandDB.showPageArrows == nil then
         BackhandDB.showPageArrows = true
     end
+    if BackhandDB.perStancePaddles == nil then
+        BackhandDB.perStancePaddles = false
+    end
     if BackhandDB.showPanelLabels == nil then
         BackhandDB.showPanelLabels = false
     end
@@ -251,6 +254,8 @@ local function EnsureCharacterDatabase()
     db.version = 1
 
     db.nativeSlots = db.nativeSlots or {}
+    -- Per-stance paddle slots, four per bonus bar: { [bar] = { slot, ... } }.
+    db.stanceSlots = type(db.stanceSlots) == "table" and db.stanceSlots or {}
     db.fallbackActions = db.fallbackActions or {}
     for panelIndex = 1, PANEL_COUNT do
         db.fallbackActions[panelIndex] = db.fallbackActions[panelIndex] or {}

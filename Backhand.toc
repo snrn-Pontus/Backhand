@@ -20,6 +20,7 @@ PageNavigation.lua
 Buttons.lua
 FocusRouting.lua
 Layers.lua
+Stances.lua
 RawInput.lua
 Controller.lua
 Panels.lua
